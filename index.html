@@ -747,7 +747,46 @@
         }
         window.openBookingModal = openBookingModal;
 
-        // 6. Smooth scrolling a navigációs linkekhez
+        // 6. NAVBAR AUTOMATIKUS ÖSSZECSUKÁSA MOBIL NÉZETBEN (kattintás után)
+        // Megkeressük a navbar összecsukható elemét és a gombot
+        const navbarCollapse = document.getElementById('navbarMain');
+        const navbarToggler = document.querySelector('.navbar-toggler');
+
+        // Funkció a navbar bezárásához
+        function closeNavbarOnMobile() {
+            // Csak mobil nézetben (767px alatt) zárjuk be
+            if (window.innerWidth < 768 && navbarCollapse && navbarCollapse.classList.contains('show')) {
+                // Bootstrap módszer: a toggler gombra kattintással zárjuk
+                if (navbarToggler) {
+                    navbarToggler.click();
+                }
+            }
+        }
+
+        // Összegyűjtjük az összes navbar linket és gombot, ami navigációt okoz
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+        const navButtons = document.querySelectorAll('.navbar-nav .btn');
+
+        // Linkekre kattintáskor bezárjuk a navbart (mobil nézetben)
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                // Smooth scrolling miatt nem akadályozzuk meg az eseményt, csak bezárjuk a navbart
+                setTimeout(() => {
+                    closeNavbarOnMobile();
+                }, 100); // Kis késleltetés, hogy a scroll előtt bezárjon
+            });
+        });
+
+        // Gombokra kattintáskor is bezárjuk (téma váltó és időpontfoglalás)
+        navButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                setTimeout(() => {
+                    closeNavbarOnMobile();
+                }, 100);
+            });
+        });
+
+        // Smooth scrolling a navigációs linkekhez + navbar bezárás
         document.querySelectorAll('.navbar-nav .nav-link').forEach(link => {
             link.addEventListener('click', function(e) {
                 const targetId = this.getAttribute('href');
